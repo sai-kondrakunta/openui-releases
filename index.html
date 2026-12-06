@@ -20,6 +20,13 @@ p{margin:0;color:var(--dim)}
 .note{margin-top:24px;color:var(--dim);font-size:15px}
 a{color:var(--text)}
 </style>
+<script>
+// On a TV (Fire TV models are "AFT…", e.g. in Downloader): start the OpenUI download straight away.
+// Phones and computers see this guide.
+if (/\bAFT[A-Z0-9]+|Android ?TV|GoogleTV|BRAVIA/i.test(navigator.userAgent)) {
+  location.replace("https://github.com/sai-kondrakunta/openui-releases/releases/latest/download/openui.apk");
+}
+</script>
 </head>
 <body>
 <main>
@@ -29,7 +36,7 @@ a{color:var(--text)}
 <li><h2>Turn on Developer options</h2><p>On the TV: Settings → My Fire TV → About. Press OK on the TV's name 7 times, then press Back.</p></li>
 <li><h2>Allow installs and ADB</h2><p>Settings → My Fire TV → Developer options: turn on <b>ADB debugging</b>. Under <b>Install unknown apps</b>, turn on <b>Downloader</b> (after step 3).</p></li>
 <li><h2>Get Downloader</h2><p>Open the Appstore (or say/search “Downloader”) and install the app <b>Downloader</b> by AFTVnews.</p></li>
-<li><h2>Download OpenUI</h2><p>Open Downloader, type this address and press Go, then press Install:</p><span class="code">sai-kondrakunta.github.io/openui-releases/get</span></li>
+<li><h2>Download OpenUI</h2><p>Open Downloader, type this address, move down to <b>Next</b> and press OK, then press Install:</p><span class="code">sai-kondrakunta.github.io/openui-releases</span></li>
 <li><h2>Open OpenUI</h2><p>Press Open. The <b>Set up this TV</b> screen walks you through the rest, one OK at a time.</p></li>
 <li><h2>Send Sai the address</h2><p>The last step shows an address (like 100.x.x.x). Send it to Sai. When the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b> and press OK. That's it.</p></li>
 </ol>
