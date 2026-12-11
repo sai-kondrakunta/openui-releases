@@ -20,6 +20,10 @@ p{margin:0;color:var(--dim)}
 .note{margin-top:24px;color:var(--dim);font-size:15px}
 .warn{background:#2a1f12;border:1px solid #5a3d14;color:#f5d9a8;border-radius:14px;padding:14px 16px;margin:0 0 24px;font-size:15px}
 a{color:var(--text)}
+h3{font-size:22px;margin:36px 0 8px;letter-spacing:-.01em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 12px}
+.box p+p{margin-top:8px}
+.domains{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#000;font:600 15px/1.7 ui-monospace,Menlo,monospace;color:var(--text);word-break:break-all}
 </style>
 <script>
 // On a TV (Fire TV models are "AFT…", e.g. in Downloader): start the OpenUI download straight away.
@@ -42,7 +46,19 @@ if (/\bAFT[A-Z0-9]+|Android ?TV|GoogleTV|BRAVIA/i.test(navigator.userAgent)) {
 <li><h2>Open OpenUI</h2><p>Press Open. The <b>Set up this TV</b> screen walks you through the rest, one OK at a time.</p></li>
 <li><h2>Send Sai the address</h2><p>The last step shows an address (like 100.x.x.x). Send it to Sai. When the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b> and press OK. That's it.</p></li>
 </ol>
-<p class="note">Updates arrive by themselves: a banner on the home screen says when a new version is ready. Press OK to install.<br>Direct download: <a href="https://github.com/sai-kondrakunta/openui-releases/releases/latest/download/openui.apk">openui.apk</a></p>
+<h3>Optional: stop Amazon's automatic updates</h3>
+<p class="lead" style="margin-bottom:16px">Fire OS updates itself at night, even with updates switched off, and an update can turn Amazon's apps and ads back on. The reliable way to stop it is to block Amazon's update servers on your home network. OpenUI and everything else keep working.</p>
+<div class="box">
+<h2>If your router can block websites</h2>
+<p>In your router's app or settings, find <b>blocked sites</b>, <b>parental controls</b> or <b>content filter</b>, and add these 6 addresses:</p>
+<div class="domains">softwareupdates.amazon.com<br>updates.amazon.com<br>d1s31zyz7dcc2d.cloudfront.net<br>prod.ota-cloudfront.net<br>amzdigital-a.akamaihd.net<br>amzdigitaldownloads.edgesuite.net</div>
+<p>Only these 6. Blocking more of Amazon stops the Appstore and Prime Video. If the Appstore or setting up a new Fire TV stops working, remove them one at a time until it works again.</p>
+</div>
+<div class="box">
+<h2>If your router can't</h2>
+<p>Free option: make a <a href="https://nextdns.io">NextDNS</a> profile, add the 6 addresses to its <b>Denylist</b>, and follow its setup steps for your router. Or ask Sai: if your TV is connected to him (step 6), he can block them for that TV.</p>
+</div>
+<p class="note">OpenUI updates arrive by themselves (they come from here, not from Amazon): a banner on the home screen says when a new version is ready. Press OK to install.<br>Direct download: <a href="https://github.com/sai-kondrakunta/openui-releases/releases/latest/download/openui.apk">openui.apk</a></p>
 </main>
 </body>
 </html>
